@@ -7,7 +7,9 @@ import ProductCard from "./ProductCard";
 const PopularProducts = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
-  useEffect(() => setProducts(dummyProducts.slice(0, 10)));
+  useEffect(() => {
+    setProducts(dummyProducts.slice(0, 10));
+  }, []);
 
   return (
     <section className="pb-16">
