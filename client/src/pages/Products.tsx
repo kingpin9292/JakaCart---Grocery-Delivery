@@ -2,16 +2,17 @@ import { Link, useSearchParams } from "react-router-dom";
 import type { Product } from "../types";
 import { useEffect, useState } from "react";
 import { categoriesData, dummyProducts } from "../assets/assets";
-import { ChevronDown, Home, SlidersHorizontal } from "lucide-react";
+import { ChevronDown, Home, SlidersHorizontal, XIcon } from "lucide-react";
 import ProductCard from "../components/Home/ProductCard";
 import Loading from "../components/Loading";
+import FilterPanel from "../components/FilterPanel";
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [totalPages, setTotalPages] = useState(1);
   const [loading, setLoading] = useState(true);
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
   const category = searchParams.get("category") || "";
   const organic = searchParams.get("organic") || "";
@@ -64,7 +65,16 @@ const Products = () => {
           {/*Sidebar - Desktop*/}
           <aside className="hidden lg:block w-64 shrink-0">
             <div className="bg-white rounded-2xl p-4 sticky top-24">
-              <p>Filter</p>
+              <FilterPanel
+                categories={categoriesData}
+                category={category}
+                organic={organic}
+                minPrice={minPrice}
+                maxPrice={maxPrice}
+                updateFilter={updateFilter}
+                clearFilters={clearFilters}
+                hasFilters={hasFilters}
+              />
             </div>
           </aside>
 
@@ -82,7 +92,7 @@ const Products = () => {
               <div className="flex flex-col lg:items-center gap-3">
                 {/*Mobile filter toggle */}
                 <button
-                  onClick={() => setMobileFilterOpen(true)}
+                  onClick={() => setMobileFiltersOpen(true)}
                   className="lg:hidden flex items-center gap-2 px-3 py-2 text-sm bg-white rounded-xl border border-app-border hover:bg-app-cream transition-colors"
                 >
                   <SlidersHorizontal className="size-4" /> Filters
@@ -142,6 +152,33 @@ const Products = () => {
           </main>
         </div>
       </div>
+      {/*Mobile Filter Panel*/}
+      {mobileFiltersOpen && (
+        <>
+          <div className="fixed inset-0 bg-black/40 z-50" onClick={() => setMobileFiltersOpen(false)}>
+            <div className="fixed bottom-0 left-0 right-0 bg-white z-50 rounded-t-2xl max-h-[6 0vh] overflow-y-auto animate-slide-in-up">
+              <div className="flex items-center justify-between p-4 border-b border-app-border">
+                <h3 className="text-lg font-semibold text-app-green">Filters</h3>
+                <button onClick={() => setMobileFiltersOpen(false)}>
+                  <XIcon className="size-5" />
+                </button>
+              </div>
+              <div className="p-4">
+                <FilterPanel
+                  categories={categoriesData}
+                  category={category}
+                  organic={organic}
+                  minPrice={minPrice}
+                  maxPrice={maxPrice}
+                  updateFilter={updateFilter}
+                  clearFilters={clearFilters}
+                  hasFilters={hasFilters}
+                />
+              </div>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 };
