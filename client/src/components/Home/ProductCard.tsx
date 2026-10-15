@@ -27,7 +27,7 @@ const ProductCard = ({ product }: Props) => {
         />
 
         {/*Badges*/}
-        <div className="absoulute top-3 left-3 flex flex-wrap gap-1.5">
+        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {product.discount > 0 && (
             <span className="px-2 py-0.5 text-[10px] font-semibold uppercase bg-app-orange text-white rounded-full ">
               {product.discount}% OFF
