@@ -4,6 +4,7 @@ import { dummyAddressData } from "../assets/assets";
 import { MapPinIcon, PlusIcon } from "lucide-react";
 import Loading from "../components/Loading";
 import AddressCard from "../components/AddressCard";
+import AddressForm from "../components/AddressForm";
 
 const Addresses = () => {
   const [addresses, setAddresses] = useState<Address[]>([]);
@@ -16,7 +17,7 @@ const Addresses = () => {
     city: "",
     state: "",
     zip: "",
-    isDefault: false,
+    isDefault: true,
   });
 
   const resetForm = () => {
@@ -72,6 +73,15 @@ const Addresses = () => {
         </div>
 
         {/*Form modal*/}
+        {showForm && (
+          <AddressForm
+            resetForm={resetForm}
+            handleSubmit={handleSubmit}
+            form={form}
+            setForm={setForm}
+            editingId={editingId}
+          />
+        )}
 
         {/*Adresses list*/}
         {loading ? (
