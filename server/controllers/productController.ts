@@ -35,7 +35,7 @@ export const getProducts = async (req: Request, res: Response) => {
   else if (sort === "price-high") orderBy.price = "desc";
   else orderBy.createdAt = "desc";
 
-  const proudcts = await prisma.product.findMany({ where: orderBy });
+  const proudcts = await prisma.product.findMany({ where, orderBy });
 
   const productsWithDiscount = proudcts.map((p: any) => {
     const discounts =
@@ -43,7 +43,7 @@ export const getProducts = async (req: Request, res: Response) => {
     return { ...p, discounts };
   });
 
-  res.json({ proudcts: productsWithDiscount });
+  res.json({ products: productsWithDiscount });
 };
 
 //GET /api/products/:id

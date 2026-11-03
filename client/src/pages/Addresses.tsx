@@ -46,7 +46,7 @@ const Addresses = () => {
       zip: add.zip,
       isDefault: add.isDefault,
     });
-    setEditingId(add._id);
+    setEditingId(add.id);
     setShowForm(true);
   };
 
@@ -95,7 +95,7 @@ const Addresses = () => {
         ) : (
           <div className="space-y-4">
             {addresses.map((add) => (
-              <AddressCard key={add._id} addr={add} onEditHandler={onEditHandler} setAddresses={setAddresses} />
+              <AddressCard key={add.id} addr={add} onEditHandler={onEditHandler} setAddresses={setAddresses} />
             ))}
           </div>
         )}
