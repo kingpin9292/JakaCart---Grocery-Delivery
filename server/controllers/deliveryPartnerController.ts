@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { prisma } from "../config/prisma.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import { stat } from "node:fs";
+
 //Login Delivery partner
 //POST /api/delivery/login
 
