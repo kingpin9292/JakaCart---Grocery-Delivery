@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../../types";
-import { dummyProducts } from "../../assets/assets";
 import { ArrowRightIcon, Link } from "lucide-react";
 import ProductCard from "./ProductCard";
 import api from "../../config/api";
@@ -13,12 +12,11 @@ const PopularProducts = () => {
     api
       .get("/products?sort=rating")
       .then(({ data }) => {
-        setProducts(data.products);
+        setProducts(data.products.slice(0, 10));
       })
       .catch((error: any) => {
         toast.error(error?.response?.data?.message || error?.message);
       });
-    setProducts(dummyProducts.slice(0, 10));
   }, []);
 
   return (

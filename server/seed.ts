@@ -1,5 +1,7 @@
 import { prisma } from "./config/prisma.js";
+import { Prisma } from "./generated/prisma/client.js";
 
+//this file upload our assrts file dummydata to our server database using prisma client and prisma neon adapter
 const seedDb = async () => {
   try {
     await prisma.product.deleteMany({});
