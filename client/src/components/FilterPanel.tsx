@@ -27,6 +27,18 @@ const FilterPanel = ({
           ))}
         </div>
       </div>
+
+      {/*organic filter*/}
+      <div>
+        <h3 className="text-sm font-semibold text-app-green mb-3">Organic</h3>
+        <div className="space-y-1.5">
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={organic} onChange={(e) => updateFilter("organic", e.target.checked)} />
+            <span>Only Organic Foods</span>
+          </label>
+        </div>
+      </div>
+
       {/*price range*/}
       <div>
         <h3 className="text-sm font-semibold text-app-green mb-3">Price Range</h3>
@@ -50,6 +62,7 @@ const FilterPanel = ({
           />
         </div>
       </div>
+
       {hasFilters && (
         <button onClick={clearFilters} className="w-full py-2 text-sm">
           Clear All Filters

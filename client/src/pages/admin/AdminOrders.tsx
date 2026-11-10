@@ -20,6 +20,7 @@ export default function AdminOrders() {
     } catch (error: any) {
       toast.error(error.response?.data?.message || "Failed to load orders");
     } finally {
+      setLoading(false);
     }
   };
 
