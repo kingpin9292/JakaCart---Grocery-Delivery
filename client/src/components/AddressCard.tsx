@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 interface AddressCardProps {
   addr: Address;
   onEditHandler: (addr: Address) => void;
-  setAddresses: (addresses: Address) => void;
+  setAddresses: (addresses: Address[]) => void;
 }
 const AddressCard = ({ addr, onEditHandler, setAddresses }: AddressCardProps) => {
   const { updateUser } = useAuth();

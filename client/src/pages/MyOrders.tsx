@@ -23,6 +23,7 @@ const MyOrders = () => {
     try {
       const params = activeTab !== "all" ? `?status=${activeTab}` : "";
       const { data } = await api.get(`/orders${params}`);
+      console.log("orders response", data);
       setOrders(data.orders);
     } catch (error: any) {
       toast.error(error.response?.data?.message || error?.message);

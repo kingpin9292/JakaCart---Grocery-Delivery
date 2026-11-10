@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import { prisma } from "../config/prisma.js";
-import { stat } from "node:fs";
 
 //Get user addresses
 //GET /api/addresses
@@ -36,7 +35,7 @@ export const addAddress = async (req: Request, res: Response) => {
       data: { isDefault: false },
     });
   }
-
+  //create new address on db
   const newAddress = await prisma.address.create({
     data: {
       userId: req.user!.id,
@@ -51,7 +50,14 @@ export const addAddress = async (req: Request, res: Response) => {
     },
   });
 
-  res.status(201).json({ address: newAddress });
+  //return all address to client available on db to show all address on ui
+  const addresses = await prisma.address.findMany({
+    where: { userId: req.user!.id },
+  });
+
+  res.status(201).json({
+    addresses,
+  });
 };
 
 //Update address

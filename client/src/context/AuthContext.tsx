@@ -49,7 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const register = async (name: string, email: string, password: string) => {
     try {
-      const { data } = await api.post("/auth/login", { name, email, password });
+      const { data } = await api.post("/auth/register", { name, email, password });
       setUser(data.user);
       setToken(data.token);
       localStorage.setItem("auth_token", data.token);

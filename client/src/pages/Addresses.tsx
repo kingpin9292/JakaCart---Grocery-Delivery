@@ -79,7 +79,7 @@ const Addresses = () => {
         updateUser({ addresses: data.addresses });
         toast.success("Address updated!");
       } else {
-        const { data } = await api.post(`/addresses/${editingId}`, payload);
+        const { data } = await api.post(`/addresses`, payload);
         setAddresses(data.addresses);
         updateUser({ addresses: data.addresses });
         toast.success("Address added!");
@@ -148,7 +148,7 @@ const Addresses = () => {
         {/*Adresses list*/}
         {loading ? (
           <Loading />
-        ) : addresses.length === 0 ? (
+        ) : !addresses?.length ? (
           <div className="text-center py-16">
             <MapPinIcon className="size-16 text-app-border mx-auto mb-4" />
             <h2 className="text-lg font-semibold text-app-green mb-2">No addresses saved</h2>

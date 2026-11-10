@@ -19,9 +19,14 @@ export const createOrder = async (req: Request, res: Response) => {
   const productIds = items.map((i: any) => i.product);
   const products = await prisma.product.findMany({ where: { id: { in: productIds } } });
 
+  // Create lookup map(here we are populating productMap with database products.Here productMap property is product.id and its value product)
   const productMap: Record<string, (typeof products)[0]> = {};
 
-  //check if product is in stock
+  products.forEach((product) => {
+    productMap[product.id] = product;
+  });
+
+  //check if product is in stock(here items are user cart data received from client through req.body)(we are checking if the user cart product is available on our db that we stored earlier in productMap, if matched then the product variable inside for loop will contain all the product data fetched from db that we stored in productMap )
   for (const item of items) {
     const product = productMap[item.product];
 
@@ -30,6 +35,7 @@ export const createOrder = async (req: Request, res: Response) => {
     }
   }
 
+  // Create order items using DB prices
   const orderItems = items.map((item: any) => {
     const dbProduct = productMap[item.product];
     if (!dbProduct) throw new Error(`Product ${item.product} not found`);
@@ -39,7 +45,7 @@ export const createOrder = async (req: Request, res: Response) => {
       name: dbProduct.name,
       image: dbProduct.image,
       price: dbProduct.price,
-      quantity: dbProduct.quantity,
+      quantity: item.quantity, // ✅ use cart quantity
       unit: dbProduct.unit,
     };
   });
@@ -111,6 +117,7 @@ export const createOrder = async (req: Request, res: Response) => {
 //GET /api/orders
 
 export const getUserOrders = async (req: Request, res: Response) => {
+  const { status } = req.query;
   const where: any = {
     userId: req.user!.id,
     NOT: [{ paymentMethod: "card", isPaid: false }],
