@@ -227,9 +227,7 @@ Contributions are welcome.
    ```
 5. Open a pull request
 
-## 📄 License
 
-A license is not currently specified in this repository. Please contact the repository owner before reusing or distributing the project commercially.
 
 ---
 
